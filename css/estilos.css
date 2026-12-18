@@ -218,8 +218,8 @@ h1 em, .about-copy h2 em, .contact-content h2 em { color: var(--accent); font-we
 }
 @media (max-width: 650px) {
   .shell { width: calc(100% - 40px); }
-  .header-inner { min-height: 84px; gap: 15px; }
-  .brand__name { font-size: 20px; }
+  .header-inner { min-height: 84px; gap: 15px; flex-wrap: wrap; padding-block: 16px; }
+  .brand__name { font-size: 20px; white-space: nowrap; }
   .brand__caption { font-size: 8px; }
   .main-nav { gap: 17px; }
   .main-nav a { font-size: 10px; }
