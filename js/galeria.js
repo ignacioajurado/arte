@@ -1,8 +1,16 @@
 (() => {
   const works = [...document.querySelectorAll('[data-artwork]')];
+  const catalogWorks = [...document.querySelectorAll('[data-catalog-artwork]')];
   const extraWorks = document.querySelectorAll('[data-extra]');
   const showMore = document.querySelector('#show-more');
   const lightbox = document.querySelector('#lightbox');
+  const catalogDetails = document.querySelector('#catalogo-ver-mas');
+
+  if (catalogDetails) {
+    const closeCatalog = () => { catalogDetails.open = false; };
+    closeCatalog();
+    window.addEventListener('pageshow', closeCatalog);
+  }
 
   // La colección completa sigue disponible si JavaScript está desactivado.
   if (showMore && extraWorks.length) {
@@ -26,33 +34,47 @@
   const inquiry = lightbox.querySelector('.lightbox__inquiry');
   const counter = lightbox.querySelector('.lightbox__counter');
   let current = 0;
+  let activeWorks = works;
   let returnFocus = null;
 
   function displayWork(index) {
-    current = (index + works.length) % works.length;
-    const link = works[current];
-    const card = link.closest('.work');
+    current = (index + activeWorks.length) % activeWorks.length;
+    const link = activeWorks[current];
     image.src = link.getAttribute('href');
     image.alt = link.querySelector('img').alt;
-    title.textContent = card.querySelector('h4').textContent;
-    detail.textContent = [
-      card.querySelector('.work__technique').textContent,
-      card.querySelector('.work__size').textContent,
-      card.querySelector('.work__frame')?.textContent,
-      card.dataset.status,
-      card.dataset.status === 'Disponible' ? card.querySelector('.work__price').textContent : '',
-      card.querySelector('.work__notice')?.textContent
-    ].filter(Boolean).join(' · ');
-    description.textContent = card.querySelector('.work__description').textContent;
-    const workVideo = card.querySelector('.work__video');
-    video.hidden = !workVideo;
-    if (workVideo) video.href = workVideo.href;
-    inquiry.hidden = card.dataset.status === 'No disponible';
-    inquiry.href = `mailto:temuyi@gmail.com?subject=${encodeURIComponent(`Consulta sobre ${title.textContent}`)}`;
-    counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`;
+    const isCatalogWork = activeWorks === catalogWorks;
+    description.hidden = isCatalogWork;
+
+    if (isCatalogWork) {
+      title.textContent = image.alt;
+      detail.textContent = link.dataset.lamina;
+      video.hidden = true;
+      inquiry.hidden = false;
+      inquiry.href = `mailto:temuyi@gmail.com?subject=${encodeURIComponent(`Consulta sobre ${title.textContent} (${detail.textContent})`)}`;
+    } else {
+      const card = link.closest('.work');
+      title.textContent = card.querySelector('h4').textContent;
+      detail.textContent = [
+        card.querySelector('.work__technique').textContent,
+        card.querySelector('.work__size').textContent,
+        card.querySelector('.work__frame')?.textContent,
+        card.dataset.status,
+        card.dataset.status === 'Disponible' ? card.querySelector('.work__price').textContent : '',
+        card.querySelector('.work__notice')?.textContent
+      ].filter(Boolean).join(' · ');
+      description.textContent = card.querySelector('.work__description').textContent;
+      const workVideo = card.querySelector('.work__video');
+      video.hidden = !workVideo;
+      if (workVideo) video.href = workVideo.href;
+      inquiry.hidden = card.dataset.status === 'No disponible';
+      inquiry.href = `mailto:temuyi@gmail.com?subject=${encodeURIComponent(`Consulta sobre ${title.textContent}`)}`;
+    }
+    counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(activeWorks.length).padStart(2, '0')}`;
   }
 
-  function openWork(index, trigger) {
+  function openWork(index, trigger, collection = works) {
+    activeWorks = collection;
+    lightbox.classList.toggle('lightbox--catalog', collection === catalogWorks);
     returnFocus = trigger;
     displayWork(index);
     lightbox.showModal();
@@ -65,6 +87,24 @@
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       openWork(index, work);
+    });
+  });
+
+  catalogWorks.forEach((work, index) => {
+    work.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openWork(index, work, catalogWorks);
+    });
+  });
+
+  document.querySelectorAll('[data-open-catalog]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const index = catalogWorks.findIndex((work) => work.getAttribute('href') === link.getAttribute('href'));
+      if (index < 0) return;
+      event.preventDefault();
+      openWork(index, link, catalogWorks);
     });
   });
 
