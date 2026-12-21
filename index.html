@@ -68,7 +68,10 @@
               <div><dt>Año</dt><dd>2026</dd></div>
               <div><dt>Precio</dt><dd>2.200 €</dd></div>
             </dl>
-            <a class="text-link" href="mailto:temuyi@gmail.com?subject=Consulta%20sobre%20El%20Tiempo%20es%20de%20Color">Consultar por esta obra <span aria-hidden="true">↗</span></a>
+            <div class="featured-facts__actions">
+              <a class="text-link" href="#comprar">Cómo comprar esta obra <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="mailto:temuyi@gmail.com?subject=Consulta%20sobre%20El%20Tiempo%20es%20de%20Color">Consultar por esta obra <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
 
@@ -94,6 +97,16 @@
         </div>
         <div class="gallery-group" id="obras-disponibles">
           <div class="gallery-group__heading"><h3>Obras disponibles</h3><p>Consulta los detalles de cada obra para conocer su historia y enmarcado.</p></div>
+          <aside class="purchase" id="comprar" aria-labelledby="purchase-title">
+            <div class="purchase__copy">
+              <h4 id="purchase-title">Cómo comprar una obra</h4>
+              <p>Elige una obra disponible e introduce en PayPal el precio indicado. En el asunto o la nota del pago, escribe <strong>el nombre del cuadro y tu dirección postal completa</strong>.</p>
+              <p>Para Fukuoka o una obra con precio a consultar, contacta antes con el artista. Si tienes alguna duda sobre la obra o el envío, escribe a <a href="mailto:temuyi@gmail.com">temuyi@gmail.com</a>.</p>
+            </div>
+            <a class="paypal-button" href="https://www.paypal.me/IgnacioJuradoMoreno" target="_blank" rel="noopener noreferrer" aria-label="Pagar con PayPal (se abre en una nueva pestaña)">
+              <span>Pagar con</span><img class="paypal-button__mark" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-mark-color.svg" alt=""><img class="paypal-button__wordmark" src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal">
+            </a>
+          </aside>
           <div class="gallery-grid">
           <article class="work" data-status="Disponible">
             <a class="work__image" href="imagenes/venta/optimizadas/el-tiempo-es-de-color.webp" data-artwork aria-label="Ver El Tiempo es de Color en detalle"><img src="imagenes/venta/optimizadas/el-tiempo-es-de-color.webp" alt="Vista de Málaga con la Farola y la Alcazaba bajo un cielo lleno de color" loading="lazy"><span class="work__view" aria-hidden="true">Ver obra ↗</span></a>
@@ -120,7 +133,7 @@
                 <a class="work__video" href="https://youtu.be/DuMPPSR5H1c" target="_blank" rel="noopener noreferrer">Ver el proceso en YouTube ↗</a>
               </div></details>
           </article>
-          <article class="work" data-status="Disponible">
+          <article class="work" data-status="Disponible" data-purchase="consulta">
             <a class="work__image" href="imagenes/venta/optimizadas/fukuoka.webp" data-artwork aria-label="Ver Fukuoka en detalle"><img src="imagenes/venta/optimizadas/fukuoka.webp" alt="Paisaje de inspiración japonesa con un árbol junto a un lago" loading="lazy"><span class="work__view" aria-hidden="true">Ver obra ↗</span></a>
             <div class="work__info"><div><h4>Fukuoka</h4><p class="work__technique">Collage vegetal y acrílico sobre lienzo · 2021</p><p class="work__size">200 × 100 cm</p></div><span class="work__price">2.500 €</span></div>
             <p class="work__notice">Obra en propiedad de coleccionista; se facilita el contacto para una posible compra.</p>
@@ -217,7 +230,7 @@
                 <p class="work__description">Bodegón de estudio en tonos cálidos.</p>
               </div></details>
           </article>
-          <article class="work" data-status="Disponible" data-extra>
+          <article class="work" data-status="Disponible" data-purchase="consulta" data-extra>
             <a class="work__image" href="imagenes/venta/optimizadas/nueva-york.webp" data-artwork aria-label="Ver Nueva York en detalle"><img src="imagenes/venta/optimizadas/nueva-york.webp" alt="Pintura de un paisaje urbano de Nueva York con pinceladas de colores" loading="lazy"><span class="work__view" aria-hidden="true">Ver obra ↗</span></a>
             <div class="work__info"><div><h4>Nueva York</h4><p class="work__technique">Técnica por consultar</p><p class="work__size">Medidas por consultar</p></div><span class="work__price">Precio a consultar</span></div>
             <details class="work__details"><summary>Detalles de la obra <span aria-hidden="true">+</span></summary><div>
@@ -448,7 +461,7 @@
           <h2 id="contact-title">El arte está hecho<br>para <em>compartirse</em></h2>
           <div class="contact-copy">
             <p>Si alguna obra ha despertado tu curiosidad, estaré encantado de saber de ti.</p>
-            <a class="contact-link" href="mailto:temuyi@gmail.com">Escríbeme <span aria-hidden="true">↗</span></a>
+            <a class="contact-link" href="mailto:temuyi@gmail.com">temuyi@gmail.com <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="contact-bottom"><span>Gracias por detenerte a mirar.</span><span aria-hidden="true">✳</span></div>
@@ -470,7 +483,7 @@
       <div class="lightbox__top"><span>Ignacio A. Jurado </span><button class="lightbox__close" type="button" aria-label="Cerrar visor">×</button></div>
       <div class="lightbox__image-wrap"><img class="lightbox__image" src="imagenes/otros/el-tiempo-es-de-color.webp" alt=""></div>
       <div class="lightbox__bottom">
-        <div class="lightbox__copy"><h2 id="lightbox-title"></h2><p id="lightbox-detail"></p><p class="lightbox__description"></p><a class="lightbox__video" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver el proceso en YouTube ↗</a><a class="lightbox__inquiry" href="#" hidden>Consultar por esta obra ↗</a></div>
+        <div class="lightbox__copy"><h2 id="lightbox-title"></h2><p id="lightbox-detail"></p><p class="lightbox__description"></p><a class="lightbox__video" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver el proceso en YouTube ↗</a><div class="lightbox__purchase" hidden><p>Introduce el precio indicado y escribe en el asunto o la nota de PayPal el nombre del cuadro y tu dirección postal completa.</p><a href="https://www.paypal.me/IgnacioJuradoMoreno" target="_blank" rel="noopener noreferrer">Comprar con PayPal ↗</a></div><a class="lightbox__inquiry" href="#" hidden>Consultar por esta obra ↗</a></div>
         <div class="lightbox__navigation"><span class="lightbox__counter" aria-live="polite"></span><button class="lightbox__prev" type="button" aria-label="Obra anterior">←</button><button class="lightbox__next" type="button" aria-label="Obra siguiente">→</button></div>
       </div>
     </div>

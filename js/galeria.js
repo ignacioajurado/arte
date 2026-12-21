@@ -32,6 +32,7 @@
   const description = lightbox.querySelector('.lightbox__description');
   const video = lightbox.querySelector('.lightbox__video');
   const inquiry = lightbox.querySelector('.lightbox__inquiry');
+  const purchase = lightbox.querySelector('.lightbox__purchase');
   const counter = lightbox.querySelector('.lightbox__counter');
   let current = 0;
   let activeWorks = works;
@@ -49,6 +50,7 @@
       title.textContent = image.alt;
       detail.textContent = link.dataset.lamina;
       video.hidden = true;
+      purchase.hidden = true;
       inquiry.hidden = false;
       inquiry.href = `mailto:temuyi@gmail.com?subject=${encodeURIComponent(`Consulta sobre ${title.textContent} (${detail.textContent})`)}`;
     } else {
@@ -66,6 +68,7 @@
       const workVideo = card.querySelector('.work__video');
       video.hidden = !workVideo;
       if (workVideo) video.href = workVideo.href;
+      purchase.hidden = card.dataset.status !== 'Disponible' || card.dataset.purchase === 'consulta';
       inquiry.hidden = card.dataset.status === 'No disponible';
       inquiry.href = `mailto:temuyi@gmail.com?subject=${encodeURIComponent(`Consulta sobre ${title.textContent}`)}`;
     }
